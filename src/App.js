@@ -2,10 +2,8 @@ import { useState, useEffect } from "react";
 import TransactionForm from "./components/TransactionForm";
 import Dashboard from "./components/Dashboard";
 import Analytics from "./components/Analytics";
-import "./App.css";
 import ExpenseChart from "./components/ExpenseChart";
-
-
+import "./App.css";
 
 function App() {
   const [transactions, setTransactions] = useState([]);
@@ -27,32 +25,22 @@ function App() {
   const addTransaction = (transaction) => {
     setTransactions([...transactions, transaction]);
   };
-  const deleteTransaction = (indexToDelete) => {
-  setTransactions(
-    transactions.filter((_, index) => index !== indexToDelete)
-  );
-};
 
   return (
-  <div className="App">
-    <h1>Daily Expense Analytics Dashboard</h1>
+    <div className="App">
+      <h1>Daily Expense Analytics Dashboard</h1>
 
-    <TransactionForm addTransaction={addTransaction} />
+      <TransactionForm addTransaction={addTransaction} />
 
-    <Dashboard transactions={transactions} />
+      <Dashboard transactions={transactions} />
 
-    <Analytics transactions={transactions} />
+      <Analytics transactions={transactions} />
 
-    <div className="card">
-      <ExpenseChart transactions={transactions} />
+      <div className="card">
+        <ExpenseChart transactions={transactions} />
+      </div>
     </div>
-
-  </div>
-);
- 
+  );
 }
 
 export default App;
-
-
-
